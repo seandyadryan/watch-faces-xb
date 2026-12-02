@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">XB Watch Faces</string>
+    <string name="palette">Accent color</string>
+    <string name="volt">Volt</string>
+    <string name="ice">Ice</string>
+    <string name="ember">Ember</string>
+    <string name="mono">Mono</string>
+    <string name="left_slot">Left complication</string>
+    <string name="right_slot">Right complication</string>
+</resources>

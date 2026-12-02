@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+  <Metadata key="PREVIEW_TIME" value="10:08:32" />
+  <UserConfigurations>
+    <ListConfiguration id="accent" displayName="palette" defaultValue="volt">
+      <ListOption id="volt" displayName="volt" />
+      <ListOption id="ice" displayName="ice" />
+      <ListOption id="ember" displayName="ember" />
+      <ListOption id="mono" displayName="mono" />
+    </ListConfiguration>
+  </UserConfigurations>
+  <Scene backgroundColor="#000000">
+    <Group name="Interactive dial" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Ellipse x="0" y="0" width="450" height="450">
+          <Fill color="#0D110E" />
+        </Ellipse>
+        <Ellipse x="36" y="36" width="378" height="378">
+          <Fill color="#121713" />
+          <Stroke color="#222923" thickness="1" />
+        </Ellipse>
+        <Arc centerX="225" centerY="225" width="402" height="402" startAngle="32" endAngle="57">
+          <Stroke color="#424C42" thickness="3" />
+        </Arc>
+        <Arc centerX="225" centerY="225" width="402" height="402" startAngle="62" endAngle="87">
+          <Stroke color="#424C42" thickness="3" />
+        </Arc>
+        <Arc centerX="225" centerY="225" width="402" height="402" startAngle="92" endAngle="117">
+          <Stroke color="#424C42" thickness="3" />
+        </Arc>
+        <Arc centerX="225" centerY="225" width="402" height="402" startAngle="122" endAngle="147">
+          <Stroke color="#424C42" thickness="3" />
+        </Arc>
+        <Arc centerX="225" centerY="225" width="402" height="402" startAngle="152" endAngle="177">
+          <Stroke color="#424C42" thickness="3" />
+        </Arc>
+        <Arc centerX="225" centerY="225" width="402" height="402" startAngle="212" endAngle="237">
+          <Stroke color="#424C42" thickness="3" />
+        </Arc>
+        <Arc centerX="225" centerY="225" width="402" height="402" startAngle="242" endAngle="267">
+          <Stroke color="#424C42" thickness="3" />
+        </Arc>
+        <Arc centerX="225" centerY="225" width="402" height="402" startAngle="272" endAngle="297">
+          <Stroke color="#424C42" thickness="3" />
+        </Arc>
+        <Arc centerX="225" centerY="225" width="402" height="402" startAngle="302" endAngle="327">
+          <Stroke color="#424C42" thickness="3" />
+        </Arc>
+        <Arc centerX="225" centerY="225" width="402" height="402" startAngle="332" endAngle="357">
+          <Stroke color="#424C42" thickness="3" />
+        </Arc>
+        <RoundRectangle x="78" y="124" width="294" height="183" cornerRadiusX="24" cornerRadiusY="24">
+          <Fill color="#191F19" />
+        </RoundRectangle>
+        <RoundRectangle x="79" y="125" width="292" height="181" cornerRadiusX="23" cornerRadiusY="23">
+          <Fill color="#151B15" />
+        </RoundRectangle>
+        <RoundRectangle x="99" y="148" width="252" height="1" cornerRadiusX="0" cornerRadiusY="0">
+          <Fill color="#303B31" />
+        </RoundRectangle>
+        <RoundRectangle x="105" y="280" width="240" height="1" cornerRadiusX="0" cornerRadiusY="0">
+          <Fill color="#303B31" />
+        </RoundRectangle>
+        <RoundRectangle x="288" y="270" width="47" height="4" cornerRadiusX="2" cornerRadiusY="2">
+          <Fill color="#3D493E" />
+        </RoundRectangle>
+        <RoundRectangle x="115" y="317" width="220" height="57" cornerRadiusX="10" cornerRadiusY="10">
+          <Fill color="#2A382C" />
+        </RoundRectangle>
+        <RoundRectangle x="116" y="318" width="218" height="55" cornerRadiusX="9" cornerRadiusY="9">
+          <Fill color="#171E18" />
+        </RoundRectangle>
+        <RoundRectangle x="224" y="325" width="2" height="42" cornerRadiusX="1" cornerRadiusY="1">
+          <Fill color="#334235" />
+        </RoundRectangle>
+      </PartDraw>
+      <PartText x="115" y="157" width="220" height="31">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="24" color="#C7CEC6" weight="MEDIUM">
+            <Upper>
+              <Template><![CDATA[%s %s]]><Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /></Template>
+            </Upper>
+          </Font>
+        </Text>
+      </PartText>
+      <Condition>
+        <Expressions>
+          <Expression name="ice"><![CDATA[[CONFIGURATION.accent] == "ice"]]></Expression>
+          <Expression name="ember"><![CDATA[[CONFIGURATION.accent] == "ember"]]></Expression>
+          <Expression name="mono"><![CDATA[[CONFIGURATION.accent] == "mono"]]></Expression>
+        </Expressions>
+        <Compare expression="ice">
+          <Group name="Accent ice" x="0" y="0" width="450" height="450" tintColor="#86D9F7">
+            <PartDraw x="0" y="0" width="450" height="450">
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="2" endAngle="27">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="182" endAngle="207">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="248" endAngle="278">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="82" endAngle="112">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <RoundRectangle x="114" y="270" width="47" height="4" cornerRadiusX="2" cornerRadiusY="2">
+                <Fill color="#FFFFFF" />
+              </RoundRectangle>
+              <RoundRectangle x="217" y="394" width="16" height="3" cornerRadiusX="1" cornerRadiusY="1">
+                <Fill color="#FFFFFF" />
+              </RoundRectangle>
+            </PartDraw>
+            <PartText x="172" y="60" width="106" height="37">
+              <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="29" color="#FFFFFF" weight="BOLD">XB</Font>
+              </Text>
+            </PartText>
+          </Group>
+        </Compare>
+        <Compare expression="ember">
+          <Group name="Accent ember" x="0" y="0" width="450" height="450" tintColor="#FF9E70">
+            <PartDraw x="0" y="0" width="450" height="450">
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="2" endAngle="27">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="182" endAngle="207">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="248" endAngle="278">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="82" endAngle="112">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <RoundRectangle x="114" y="270" width="47" height="4" cornerRadiusX="2" cornerRadiusY="2">
+                <Fill color="#FFFFFF" />
+              </RoundRectangle>
+              <RoundRectangle x="217" y="394" width="16" height="3" cornerRadiusX="1" cornerRadiusY="1">
+                <Fill color="#FFFFFF" />
+              </RoundRectangle>
+            </PartDraw>
+            <PartText x="172" y="60" width="106" height="37">
+              <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="29" color="#FFFFFF" weight="BOLD">XB</Font>
+              </Text>
+            </PartText>
+          </Group>
+        </Compare>
+        <Compare expression="mono">
+          <Group name="Accent mono" x="0" y="0" width="450" height="450" tintColor="#E7EBE6">
+            <PartDraw x="0" y="0" width="450" height="450">
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="2" endAngle="27">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="182" endAngle="207">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="248" endAngle="278">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="82" endAngle="112">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <RoundRectangle x="114" y="270" width="47" height="4" cornerRadiusX="2" cornerRadiusY="2">
+                <Fill color="#FFFFFF" />
+              </RoundRectangle>
+              <RoundRectangle x="217" y="394" width="16" height="3" cornerRadiusX="1" cornerRadiusY="1">
+                <Fill color="#FFFFFF" />
+              </RoundRectangle>
+            </PartDraw>
+            <PartText x="172" y="60" width="106" height="37">
+              <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="29" color="#FFFFFF" weight="BOLD">XB</Font>
+              </Text>
+            </PartText>
+          </Group>
+        </Compare>
+        <Default>
+          <Group name="Accent volt" x="0" y="0" width="450" height="450" tintColor="#BBF56B">
+            <PartDraw x="0" y="0" width="450" height="450">
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="2" endAngle="27">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="182" endAngle="207">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="248" endAngle="278">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <Arc centerX="225" centerY="225" width="402" height="402" startAngle="82" endAngle="112">
+                <Stroke color="#FFFFFF" thickness="4" />
+              </Arc>
+              <RoundRectangle x="114" y="270" width="47" height="4" cornerRadiusX="2" cornerRadiusY="2">
+                <Fill color="#FFFFFF" />
+              </RoundRectangle>
+              <RoundRectangle x="217" y="394" width="16" height="3" cornerRadiusX="1" cornerRadiusY="1">
+                <Fill color="#FFFFFF" />
+              </RoundRectangle>
+            </PartDraw>
+            <PartText x="172" y="60" width="106" height="37">
+              <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="29" color="#FFFFFF" weight="BOLD">XB</Font>
+              </Text>
+            </PartText>
+          </Group>
+        </Default>
+      </Condition>
+    </Group>
+    <ComplicationSlot slotId="0" x="115" y="317" width="101" height="57" displayName="left_slot" supportedTypes="SHORT_TEXT EMPTY">
+      <BoundingRoundBox x="0" y="0" width="101" height="57" cornerRadius="9" />
+      <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="SHORT_TEXT" />
+      <Complication type="SHORT_TEXT">
+        <PartImage x="8" y="13" width="15" height="15" tintColor="#ABB6AA">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+        </PartImage>
+        <PartText x="22" y="6" width="72" height="29">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="23" color="#EEF2EC" weight="BOLD">
+              <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartText x="5" y="34" width="91" height="17">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text align="CENTER">
+            <Font family="SYNC_TO_DEVICE" size="15" color="#ABB6AA">
+              <Upper>
+                <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
+              </Upper>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartText x="6" y="9" width="89" height="36">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text align="CENTER">
+            <Font family="SYNC_TO_DEVICE" size="16" color="#ABB6AA">–</Font>
+          </Text>
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot slotId="1" x="234" y="317" width="101" height="57" displayName="right_slot" supportedTypes="SHORT_TEXT EMPTY">
+      <BoundingRoundBox x="0" y="0" width="101" height="57" cornerRadius="9" />
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" />
+      <Complication type="SHORT_TEXT">
+        <PartImage x="8" y="13" width="15" height="15" tintColor="#ABB6AA">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+        </PartImage>
+        <PartText x="22" y="6" width="72" height="29">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="23" color="#EEF2EC" weight="BOLD">
+              <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartText x="5" y="34" width="91" height="17">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text align="CENTER">
+            <Font family="SYNC_TO_DEVICE" size="15" color="#ABB6AA">
+              <Upper>
+                <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
+              </Upper>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartText x="6" y="9" width="89" height="36">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text align="CENTER">
+            <Font family="SYNC_TO_DEVICE" size="16" color="#ABB6AA">–</Font>
+          </Text>
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <TimeText x="76" y="180" width="298" height="90" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+        <Variant mode="AMBIENT" target="alpha" value="180" />
+        <Font family="SYNC_TO_DEVICE" size="76" weight="BOLD" color="#F3F5F0" />
+      </TimeText>
+    </DigitalClock>
+  </Scene>
+</WatchFace>

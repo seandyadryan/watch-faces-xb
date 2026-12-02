@@ -1,0 +1,48 @@
+name: Android verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+      - name: Build and lint
+        run: |
+          test -d "$ANDROID_HOME/platforms/android-36" || sdkmanager 'platforms;android-36'
+          ./gradlew --no-daemon :wear:assembleDebug :wear:bundleDebug :wear:lintDebug :companion:assembleDebug :companion:lintDebug
+      - name: Validate the watch face
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/octet-stream' repos/google/watchface/releases/assets/818695223 > wff-validator.jar
+          gh api -H 'Accept: application/octet-stream' repos/google/watchface/releases/assets/818695081 > memory-footprint.jar
+          echo 'ce39a59ad970f89e4bc657c3234a37ae36ccd8e54d03bddba7054aad0956c495  wff-validator.jar' | sha256sum -c
+          echo '3ec225a818d38b4e005cf7564cd77d3a867b8e29c28c3475a69c46f18de89aa4  memory-footprint.jar' | sha256sum -c
+          java -jar wff-validator.jar 1 wear/src/main/res/raw/watchface.xml |& tee wff-report.txt
+          grep -Fq 'PASSED' wff-report.txt
+          java -jar memory-footprint.jar --watch-face wear/build/outputs/bundle/debug/wear-debug.aab
+      - name: Upload debug builds
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: xb-debug-builds
+          path: |
+            wear/build/outputs/apk/debug/wear-debug.apk
+            companion/build/outputs/apk/debug/companion-debug.apk
+          if-no-files-found: error
+          retention-days: 7
